@@ -110,3 +110,5 @@ Outside software I serve on the management board of a large residential communit
 ![Storyblok](https://img.shields.io/badge/Storyblok-09B3AF?style=flat-square&logo=storyblok&logoColor=white)
 ![Figma](https://img.shields.io/badge/Figma-F24E1E?style=flat-square&logo=figma&logoColor=white)
 ![Swift](https://img.shields.io/badge/Swift-F05138?style=flat-square&logo=swift&logoColor=white)
+
+<!-- Edit README.md on main. GitHub Actions copies it to docs/index.md for GitHub Pages. -->
