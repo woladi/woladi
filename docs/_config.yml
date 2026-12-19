@@ -1,0 +1,12 @@
+title: Adrian Wołczuk
+tagline: Staff Product Engineer · Agentic AI Workflows · Developer Tools
+description: >-
+  Adrian Wołczuk, Staff Product Engineer based in Warsaw. I build developer tools,
+  privacy-first AI infrastructure, and design systems. Open to remote roles in Europe and the US.
+author: Adrian Wołczuk
+defaults:
+  - scope:
+      path: "index.md"
+    values:
+      title: "Staff Product Engineer"
+      description: "Staff Product Engineer · Agentic AI Workflows · Privacy-First AI Infrastructure · Design Systems · Open to remote roles with teams in Europe and the US."
