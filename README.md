@@ -2,9 +2,9 @@
 
 **Staff Product Engineer · Agentic AI Workflows · Privacy-First AI Infrastructure · Design Systems**
 
-I ship production systems end-to-end — from front-end architecture and design systems to local-first AI infrastructure.
-Currently on contract with a major tech company, building a new platform where **agentic coding is the daily workflow** — orchestrating coding agents at serious token budgets, owning features end-to-end across web and native surfaces.
-15+ years of professional experience (CGI, KPMG, Acxiom). Solo-built a subscription SaaS and a privacy-first AI tool ecosystem.
+I build web and native products, design systems, and tools that help developers process sensitive data locally. I have 15+ years of experience, including roles at CGI, KPMG, and Acxiom.
+
+I’m currently on contract with a major tech company, building a new platform with coding agents as part of my daily workflow. I also built and launched a subscription SaaS product on my own and published five open-source packages on npm.
 
 Open to **founding / staff engineering roles**, **technical co-founder** opportunities, and **selective consulting** — Q4 2026 availability.
 
@@ -16,11 +16,7 @@ Open to **founding / staff engineering roles**, **technical co-founder** opportu
 
 ### Enterprise Agentic Platform · 2026
 
-Building a greenfield platform for a major tech company with agentic coding as the core delivery model:
-
-- Orchestrating coding agents end-to-end — architecture, agent direction, review, and quality gates on agent output
-- Token budgets of hundreds of dollars per engineer per day — production-scale agentic development, not experimentation
-- Full features shipped across web and native surfaces, from design-system components to complete integrations
+I’ve shipped features across web and native apps, from reusable design system components to complete integrations. I design the architecture, direct coding agents, and review their changes against the platform’s release criteria.
 
 ### Enterprise PWA · CGI
 Architected a modern insurance PWA achieving a **96% Google Page Speed score**:
@@ -39,11 +35,13 @@ Full-stack subscription web app shipped to production. Stack highlights:
 
 ## 🛠 Open Source — Privacy-First AI Ecosystem
 
-One philosophy across all repos: **AI should work for you, not harvest your data.** Local inference.
+I build tools that let developers choose what a cloud model sees. Two of them work together to extract text from a document on a Mac and mask detected personal data before sending the result to a model.
 
-### The privacy proxy
-**[pseudonym-mcp](https://github.com/woladi/pseudonym-mcp)** — replaces PII with reversible tokens (`[PERSON:1]`, `[PESEL:1]`, `[CREDIT_CARD:1]`) before your prompt reaches the cloud, then restores original values in the response. GDPR-compliant pseudonymisation, fully offline, works with Claude, GPT-4, Gemini and any MCP-compatible client.
-Early-stage with an active roadmap — the direction is a deterministic sanitization layer for any agent workflow touching sensitive data.
+### Local pseudonymisation
+
+**[pseudonym-mcp](https://github.com/woladi/pseudonym-mcp)** lets an application call `mask_text` locally before sending a prompt to a cloud model. It replaces detected personal data with tokens such as `[PERSON:1]` and `[PESEL:1]`. The application can then call `unmask_text` to restore the original values in the response.
+
+Detection can miss sensitive information. [The project documentation](https://github.com/woladi/pseudonym-mcp#limitations) explains the limits of masking and how it fits into a broader GDPR compliance strategy.
 
 ```bash
 claude mcp add pseudonym-mcp -- npx pseudonym-mcp
@@ -53,7 +51,8 @@ claude mcp add pseudonym-mcp -- npx pseudonym-mcp
 Node.js Apple Vision ecosystem for local OCR & image analysis on macOS — same engine, different surfaces:
 
 - **[macos-vision](https://github.com/woladi/macos-vision)** — the foundation. Apple Vision OCR for Node.js, native and fast.
-- **[macos-vision-mcp](https://github.com/woladi/macos-vision-mcp)** — MCP server for Claude Code & Claude Desktop. Pre-extracts text before your AI sees it, cutting token usage by ~97% on real documents. Also does on-device UI testing: screenshots, accessibility trees, and element lookup — nothing leaves the machine. Built on the newest Apple Vision capabilities: live web-page operation for agents, fully on-device. Combined with `pseudonym-mcp`, this raises the ceiling on what an agent can safely automate on the web.
+- **[macos-vision-mcp](https://github.com/woladi/macos-vision-mcp)** brings local OCR and UI testing to Claude Code and Claude Desktop. Agents can inspect accessibility trees and locate elements while screenshots stay on the Mac.
+  - In [one test with a 44-page scanned PDF](https://github.com/woladi/macos-vision-mcp#readme), sending page images required about 73,500 input tokens. Sending the text and layout extracted by `analyze_document` required about 2,400, **roughly 97% fewer tokens**. Savings vary with page density and the model’s tokenizer.
 - **[sortai](https://github.com/woladi/sortai)** — macOS CLI that OCRs every PDF and image in a folder with Apple Vision and writes native **Finder tags** (`#Faktura`, `#Umowa`, `#Bank`…) and **comments** into file metadata — instantly searchable in Spotlight, no database. Offline via Ollama by default; cloud LLMs optional, with `pseudonym-mcp` masking PII first.
 
 ```bash
@@ -67,8 +66,8 @@ claude mcp add macos-vision-mcp -- npx macos-vision-mcp
 
 ## ✍️ Writing
 
-- [Your Obsidian Vault as a Private Second Brain — Powered by Local AI](https://woladi.github.io/woladi/obsidian-privacy-pipeline) — how to use `macos-vision-mcp` + `pseudonym-mcp` to query your vault with cloud AI without exposing personal data.
-- [Your Messaging Apps as a Private Document AI — Powered by OpenClaw](https://woladi.github.io/woladi/openclaw-privacy-pipeline) — using `macos-vision-mcp` + `pseudonym-mcp` inside OpenClaw to OCR and anonymise documents sent over WhatsApp, Telegram, or Slack before they reach any cloud LLM.
+- [Your Obsidian Vault as a Private Second Brain — Powered by Local AI](https://woladi.github.io/woladi/obsidian-privacy-pipeline) — how to use `macos-vision-mcp` + `pseudonym-mcp` to mask detected personal data locally before querying your vault with a cloud model.
+- [Your Messaging Apps as a Private Document AI — Powered by OpenClaw](https://woladi.github.io/woladi/openclaw-privacy-pipeline) — using `macos-vision-mcp` + `pseudonym-mcp` inside OpenClaw to extract text from WhatsApp, Telegram, or Slack documents and pseudonymise it before sending it to a cloud model.
 - [Apple Vision vs Tesseract — A 50-File OCR-to-Markdown Benchmark](https://woladi.github.io/woladi/macos-vision-vs-tesseract-ocr-benchmark) — head-to-head OCR comparison on 50 PDFs with identical LLM formatter input; Tesseract wins on CER, Apple Vision wins on structural quality.
 - [Privacy Tiers for Document AI — Three Pipeline Configurations](https://woladi.github.io/woladi/document-ai-privacy-tiers) — fully local vs local OCR + cloud LLM vs local OCR + pseudonymisation + cloud LLM: what each configuration protects, where the trade-offs are, and how to choose.
 - [LLM as a Bridge Between Qualitative and Quantitative Research](https://woladi.github.io/woladi/llm-qual-quant-bridging) — using LLM-as-coder and LLM-as-judge to classify interviews and project free-form text onto validated scales (PHQ-9, BDI-II, SF-36), with bias, non-determinism, and IRB caveats.
