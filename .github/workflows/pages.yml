@@ -1,47 +1,45 @@
-name: Publish profile and articles
+name: Sync profile README to GitHub Pages
 
 on:
   push:
     branches: [main]
     paths:
       - README.md
-      - 'docs/**'
+      - docs/index.md
       - .github/workflows/pages.yml
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+  pages: write
 
 concurrency:
-  group: pages
+  group: sync-profile
   cancel-in-progress: false
 
 jobs:
-  build:
+  sync:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
-          persist-credentials: false
-      - name: Use the profile README as the homepage
-        run: cp README.md docs/index.md
-      - uses: actions/jekyll-build-pages@v1
-        with:
-          source: ./docs
-          destination: ./_site
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: ./_site
+          ref: main
+      - name: Sync the Pages homepage
+        run: |
+          cp README.md docs/index.md
+          git add -- docs/index.md
+          if git diff --cached --quiet; then
+            echo "Homepage is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync Pages homepage from README"
+          git push origin HEAD:main
 
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/deploy-pages@v5
-        id: deployment
+      # Pushes made with GITHUB_TOKEN don't trigger a Pages build.
+      - name: Request a Pages build from main /docs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
