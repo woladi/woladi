@@ -8,7 +8,9 @@ I’m currently on contract with a major tech company, building a new platform w
 
 Open to **founding / staff engineering roles**, **technical co-founder** opportunities, and **selective consulting** — Q4 2026 availability.
 
-→ awolczuk [at] gmail [dot] com · [LinkedIn](https://www.linkedin.com/in/adrianwolczuk) · Warsaw · Remote
+My consulting work focuses on design systems, developer tooling, and privacy in AI applications.
+
+→ awolczuk [at] gmail [dot] com · [LinkedIn](https://www.linkedin.com/in/adrianwolczuk) · [Portfolio](https://wolczuk.pl/en) · [GitHub](https://github.com/woladi) · Warsaw · Remote
 
 ---
 
@@ -19,17 +21,27 @@ Open to **founding / staff engineering roles**, **technical co-founder** opportu
 I’ve shipped features across web and native apps, from reusable design system components to complete integrations. I design the architecture, direct coding agents, and review their changes against the platform’s release criteria.
 
 ### Enterprise PWA · CGI
-Architected a modern insurance PWA achieving a **96% Google Page Speed score**:
+
+I designed the architecture for an insurance PWA that achieved a **96% Google Page Speed score**.
+
 - Component library with full Storybook documentation and testing
 - Storyblok integration enabling visual editing independent of dev cycles
 - AI-augmented delivery pipeline using Figma Code Connect to sync design tokens with production code
 
-### Production SaaS · Solo build
-Full-stack subscription web app shipped to production. Stack highlights:
+### [Prorok.pl](https://prorok.pl/) · Subscription SaaS
+
+I built and launched this astrology app on my own. It combines astronomical calculations with AI-generated reports.
+
 - **Streaming LLM responses** — Vercel AI SDK + Claude, token-by-token rendering
 - **Custom auth bridge** — Clerk JWT decoded inside Supabase RLS policies (non-standard integration)
 - **Heavy compute in serverless** — C library compiled to WASM, singleton-cached across requests
 - **Subscription billing** — Stripe Checkout with dynamic pricing and promo codes
+
+### Where I started · Prorok Sieciowy (c. 2001–2011)
+
+At 14, I built **Prorok Sieciowy**, a Polish Harry Potter fan site, on the domain I now use for Prorok.pl. I wrote my own CMS in PHP and MySQL and ran the site for about a decade.
+
+Polish Wikipedia still cites the site’s work, from [an article comparing griffins and hippogriffs](https://pl.wikipedia.org/wiki/Gryf) to [an interview with Robert Gamble](https://pl.wikipedia.org/wiki/Robert_Gamble).
 
 ---
 
@@ -48,7 +60,8 @@ claude mcp add pseudonym-mcp -- npx pseudonym-mcp
 ```
 
 ### The vision stack
-Node.js Apple Vision ecosystem for local OCR & image analysis on macOS — same engine, different surfaces:
+
+I built three tools around Apple Vision for local OCR and image analysis on macOS.
 
 - **[macos-vision](https://github.com/woladi/macos-vision)** — the foundation. Apple Vision OCR for Node.js, native and fast.
 - **[macos-vision-mcp](https://github.com/woladi/macos-vision-mcp)** brings local OCR and UI testing to Claude Code and Claude Desktop. Agents can inspect accessibility trees and locate elements while screenshots stay on the Mac.
@@ -60,7 +73,8 @@ claude mcp add macos-vision-mcp -- npx macos-vision-mcp
 ```
 
 ### The legal verifier
-**[sententim](https://github.com/woladi/sententim)** — deterministic MCP server that verifies whether a Polish court judgment signature actually exists before you cite it. LLMs hallucinate legal case numbers; this tool makes them stop. Zero LLM at runtime — purely SQLite + FTS5 lookups, sub-10ms, fully offline. Returns `FOUND`, `NOT_FOUND`, or `AMBIGUOUS` against a local database built from SAOS public data.
+
+**[sententim](https://github.com/woladi/sententim)** checks Polish court case numbers against a local database of rulings sourced from SAOS. It uses SQLite and FTS5 to return `FOUND`, `NOT_FOUND`, or `AMBIGUOUS` offline. A missing match means the ruling wasn’t found in the local collection.
 
 ---
 
@@ -90,3 +104,9 @@ Outside software I serve on the management board of a large residential communit
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
 ![Claude API](https://img.shields.io/badge/Claude_API_(MCP)-D97757?style=flat-square&logo=anthropic&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
+![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=flat-square&logo=stripe&logoColor=white)
+![Storybook](https://img.shields.io/badge/Storybook-FF4785?style=flat-square&logo=storybook&logoColor=white)
+![Storyblok](https://img.shields.io/badge/Storyblok-09B3AF?style=flat-square&logo=storyblok&logoColor=white)
+![Figma](https://img.shields.io/badge/Figma-F24E1E?style=flat-square&logo=figma&logoColor=white)
+![Swift](https://img.shields.io/badge/Swift-F05138?style=flat-square&logo=swift&logoColor=white)
