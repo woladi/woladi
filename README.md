@@ -2,7 +2,7 @@
 
 **Staff Product Engineer · Agentic AI Workflows · Privacy-First AI Infrastructure · Design Systems**
 
-I build web and native products, design systems, and tools that help developers process sensitive data locally. I have 15+ years of experience, including roles at CGI, KPMG, and Acxiom.
+I build web and native products, design systems, and tools that help developers process sensitive data locally. Over the past 15+ years, I’ve worked for Apple, CGI, KPMG, and Acxiom.
 
 I’m currently on contract with a major tech company, building a new platform with coding agents as part of my daily workflow. I also built and launched a subscription SaaS product on my own and published five open-source packages on npm.
 
